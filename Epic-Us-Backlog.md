@@ -72,10 +72,6 @@ Objectif : Lorsqu’une session est en cours, l’étudiant peut la rejoindre da
 ### EPIC 4 – Notifications et rappels intelligents
 Objectif : Notifier l’étudiant avant ses sessions (30 min, 2 min), prévenir en cas de conflits horaires, et rappeler les sessions récurrentes ou importantes.
 
-### EPIC 5 – Gestion du profil étudiant
-Objectif : Permettre à l’étudiant de compléter son profil (nom, filière, université, niveau), voir les profils publics des autres, et ajuster sa visibilité (publique ou privée).
-Faciliter la communication et la collaboration entre étudiants pendant la période de blocus. Cet EPIC permet aux utilisateurs de s’envoyer des messages privés, de consulter leurs conversations passées, et de s’inviter mutuellement à des sessions d’étude collectives. Il contribue à renforcer le sentiment de communauté et à sortir de l’isolement.
-
 ### EPIC 5 – Consulter des synthèses de cours
 Objectif : Offrir aux étudiants un espace pour consulter les résumés/synthèses postés par d’autres, avec filtres (matière, université, année, mots-clés), pour mieux réviser.
 
