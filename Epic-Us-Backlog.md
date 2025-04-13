@@ -168,10 +168,10 @@ US0.08 – En tant qu’étudiant, je souhaite que mes données soient protégé
 ###  EPIC 6 – Gestion du profil étudiant
 Objectif : Permettre à l’étudiant de gérer ses informations personnelles et de visualiser des profils publics.
 
-US5.01 – Compléter son profil : nom, université, filière, niveau.
+* US5.01 – Compléter son profil : nom, université, filière, niveau.
 
-US5.02 – Modifier ses informations de profil.
+* US5.02 – Modifier ses informations de profil.
 
-US5.03 – Voir son propre profil.
+* US5.03 – Voir son propre profil.
 
-US5.04 – Voir le profil public d’un autre étudiant.
+* US5.04 – Voir le profil public d’un autre étudiant.
