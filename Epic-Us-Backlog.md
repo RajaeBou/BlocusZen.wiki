@@ -35,7 +35,7 @@ L’utilisateur principal de la plateforme. C’est un étudiant du supérieur e
 
 * Lecture sur les sessions publiques.
 
-🔐 Administrateur (optionnel pour MVP)
+ Administrateur (optionnel pour MVP)
 Description :
 Ce rôle pourrait être ajouté plus tard pour surveiller les usages, modérer certains contenus (notes, messages), ou gérer la base de données.
 
