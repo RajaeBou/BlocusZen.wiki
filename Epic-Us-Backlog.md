@@ -9,8 +9,8 @@
 
 # 1. Liste des utilisateurs
 
- Étudiant connecté
-### Description :
+###  **Étudiant connecté**
+*  Description :
 L’utilisateur principal de la plateforme. C’est un étudiant du supérieur en période de blocus qui souhaite mieux s’organiser, trouver un binôme d’étude, se motiver, et suivre ses progrès.
 
 ### Besoins :
@@ -27,7 +27,7 @@ L’utilisateur principal de la plateforme. C’est un étudiant du supérieur e
 
 * Modifier son profil, voir ceux des autres.
 
-### Droits d’accès :
+Droits d’accès : 
 
 * Accès complet à toutes les fonctionnalités du site web après authentification via Firebase.
 
@@ -35,8 +35,10 @@ L’utilisateur principal de la plateforme. C’est un étudiant du supérieur e
 
 * Lecture sur les sessions publiques.
 
- Administrateur (optionnel pour MVP)
-Description :
+###  Administrateur (optionnel pour MVP)
+
+* Description :
+
 Ce rôle pourrait être ajouté plus tard pour surveiller les usages, modérer certains contenus (notes, messages), ou gérer la base de données.
 
 Besoins :
