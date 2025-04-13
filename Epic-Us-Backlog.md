@@ -74,10 +74,14 @@ Objectif : Notifier l’étudiant avant ses sessions (30 min, 2 min), prévenir 
 
 ### EPIC 5 – Gestion du profil étudiant
 Objectif : Permettre à l’étudiant de compléter son profil (nom, filière, université, niveau), voir les profils publics des autres, et ajuster sa visibilité (publique ou privée).
+Faciliter la communication et la collaboration entre étudiants pendant la période de blocus. Cet EPIC permet aux utilisateurs de s’envoyer des messages privés, de consulter leurs conversations passées, et de s’inviter mutuellement à des sessions d’étude collectives. Il contribue à renforcer le sentiment de communauté et à sortir de l’isolement.
 
-### EPIC 6 – Consulter des synthèses de cours
+### EPIC 5 – Consulter des synthèses de cours
 Objectif : Offrir aux étudiants un espace pour consulter les résumés/synthèses postés par d’autres, avec filtres (matière, université, année, mots-clés), pour mieux réviser.
 
+### EPIC 6 – Gestion du profil étudiant
+Objectif : Permettre à l’étudiant de compléter son profil (nom, filière, université, niveau), voir les profils publics des autres, et ajuster sa visibilité (publique ou privée).
+Faciliter la communication et la collaboration entre étudiants pendant la période de blocus. Cet EPIC permet aux utilisateurs de s’envoyer des messages privés, de consulter leurs conversations passées, et de s’inviter mutuellement à des sessions d’étude collectives. Il contribue à renforcer le sentiment de communauté et à sortir de l’isolement.
 # 3. User Stories : 
 
 ### EPIC 0 – Authentification & Gestion de compte
@@ -165,3 +169,13 @@ US0.08 – En tant qu’étudiant, je souhaite que mes données soient protégé
 
 * * US5.08 – En tant qu’étudiant, je souhaite pouvoir signaler une synthèse inappropriée ou incorrecte afin d’améliorer la qualité du contenu partagé.
 
+###  EPIC 6 – Gestion du profil étudiant
+Objectif : Permettre à l’étudiant de gérer ses informations personnelles et de visualiser des profils publics.
+
+US5.01 – Compléter son profil : nom, université, filière, niveau.
+
+US5.02 – Modifier ses informations de profil.
+
+US5.03 – Voir son propre profil.
+
+US5.04 – Voir le profil public d’un autre étudiant.
