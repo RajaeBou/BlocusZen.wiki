@@ -82,21 +82,21 @@ Faciliter la communication et la collaboration entre étudiants pendant la péri
 
 ### EPIC 0 – Authentification & Gestion de compte
 
-US0.01 – En tant qu’étudiant, je souhaite pouvoir m’inscrire avec mon adresse e-mail et un mot de passe afin de créer un compte personnel sur la plateforme.
+* US0.01 – En tant qu’étudiant, je souhaite pouvoir m’inscrire avec mon adresse e-mail et un mot de passe afin de créer un compte personnel sur la plateforme.
 
-US0.02 – En tant qu’étudiant, je souhaite pouvoir m’inscrire en un clic avec mon compte Google afin de gagner du temps et éviter de créer un nouveau mot de passe.
+* US0.02 – En tant qu’étudiant, je souhaite pouvoir m’inscrire en un clic avec mon compte Google afin de gagner du temps et éviter de créer un nouveau mot de passe.
 
-US0.03 – En tant qu’étudiant, je souhaite pouvoir me connecter à mon compte pour accéder à mes sessions, mes notes et mon espace personnalisé.
+* US0.03 – En tant qu’étudiant, je souhaite pouvoir me connecter à mon compte pour accéder à mes sessions, mes notes et mon espace personnalisé.
 
-US0.04 – En tant qu’étudiant, je souhaite recevoir un message clair si mes identifiants sont incorrects afin de savoir quoi corriger.
+* US0.04 – En tant qu’étudiant, je souhaite recevoir un message clair si mes identifiants sont incorrects afin de savoir quoi corriger.
 
-US0.05 – En tant qu’étudiant, je souhaite pouvoir me déconnecter de mon compte afin d'assurer la confidentialité de mes données.
+* US0.05 – En tant qu’étudiant, je souhaite pouvoir me déconnecter de mon compte afin d'assurer la confidentialité de mes données.
 
-US0.06 – En tant qu’étudiant, je souhaite que mon compte reste connecté tant que je ne me déconnecte pas moi-même, sauf si j’efface mes cookies.
+* US0.06 – En tant qu’étudiant, je souhaite que mon compte reste connecté tant que je ne me déconnecte pas moi-même, sauf si j’efface mes cookies.
 
-US0.07 – En tant qu’étudiant, je souhaite pouvoir réinitialiser mon mot de passe en cas d’oubli afin de récupérer l’accès à mon compte.
+* US0.07 – En tant qu’étudiant, je souhaite pouvoir réinitialiser mon mot de passe en cas d’oubli afin de récupérer l’accès à mon compte.
 
-US0.08 – En tant qu’étudiant, je souhaite que mes données soient protégées et que mon mot de passe ne soit jamais visible ou stocké en clair.
+* US0.08 – En tant qu’étudiant, je souhaite que mes données soient protégées et que mon mot de passe ne soit jamais visible ou stocké en clair.
 
 
 ### EPIC 1 : Gérer mes sessions d’étude
@@ -141,13 +141,15 @@ US0.08 – En tant qu’étudiant, je souhaite que mes données soient protégé
 * US3.05 – En tant qu’étudiant, je souhaite utiliser un chat écrit pendant la session en plus ou à la place du micro.
 * US3.06 – En tant qu’étudiant, je souhaite pouvoir poser une question à l’IA (ex: définition, formule, explication) pendant ma session afin d’être aidé en temps réel dans ma compréhension.
 
-### EPIC 4 : Gérer mon profil étudiant
+### EPIC 4 – Notifications et rappels intelligents
 
-* US4.01 – En tant qu’étudiant, je souhaite renseigner mon nom, mon université, ma filière et mon niveau d’étude.
+* US4.01 – En tant qu’étudiant, je souhaite recevoir une notification 30 minutes avant le début d’une session pour bien me préparer.
 
-* US4.02 – En tant qu’étudiant, je souhaite pouvoir modifier mes informations de profil à tout moment.
+* US4.02 – En tant qu’étudiant, je souhaite recevoir une notification pop-up 2 minutes avant la session pour pouvoir l’ouvrir rapidement.
 
-* US4.03 – En tant qu’étudiant, je souhaite pouvoir consulter mon propre profil et celui des autres étudiants dans les sessions publiques.
+* US4.03 – En tant qu’étudiant, je souhaite recevoir une alerte si j’essaie de créer une session qui chevauche une autre.
+
+* US4.04 – En tant qu’étudiant, je souhaite recevoir des rappels pour les sessions que j’ai oubliées ou annulées pour ne pas les perdre de vue.
 
 ###  EPIC 5 – Consulter et partager des synthèses d’études
 
