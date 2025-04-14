@@ -56,7 +56,7 @@ Besoins :
 * Accès à certaines actions d’administration.
 
 # 2. EPICs
-### EPIC 0 – Authentification & Gestion de compte
+### EPIC 0 – Authentification & Gestion de compte (Rajae)
 Description :
 Cette fonctionnalité permet aux utilisateurs de s’inscrire, se connecter et de sécuriser l’accès à leurs données personnelles via Firebase. Elle inclut également la gestion du profil utilisateur avec les informations complémentaires (université, niveau, filière…).
 
@@ -68,18 +68,21 @@ Cela inclut les rappels, le statut des sessions (à venir, en cours, terminées)
 ### EPIC 2 – Trouver un binôme et collaborer en session publique (Hassan)
 Objectif : Offrir un espace collaboratif où les étudiants peuvent rejoindre ou créer des sessions publiques, discuter via chat/audio/vidéo, partager leur écran et s’entraider pendant le blocus.
 
-### EPIC 3 – Participer à une session en direct
+### EPIC 3 – Participer à une session en direct (Rajae)
 Objectif : Lorsqu’une session est en cours, l’étudiant peut la rejoindre dans un espace dédié incluant un minuteur, une zone de prise de notes, un coin IA pour motivation ou aide, et les outils de collaboration si c’est une session publique.
 
-### EPIC 4 – Notifications et rappels intelligents
+### EPIC 4 – Notifications et rappels intelligents (Rajae)
 Objectif : Notifier l’étudiant avant ses sessions (30 min, 2 min), prévenir en cas de conflits horaires, et rappeler les sessions récurrentes ou importantes.
 
-### EPIC 5 – Consulter des synthèses de cours
+### EPIC 5 – Consulter des synthèses de cours (Rajae)
 Objectif : Offrir aux étudiants un espace pour consulter les résumés/synthèses postés par d’autres, avec filtres (matière, université, année, mots-clés), pour mieux réviser.
 
-### EPIC 6 – Gestion du profil étudiant
+### EPIC 6 – Gestion du profil étudiant (Hassan)
 Objectif : Permettre à l’étudiant de compléter son profil (nom, filière, université, niveau), voir les profils publics des autres, et ajuster sa visibilité (publique ou privée).
 Faciliter la communication et la collaboration entre étudiants pendant la période de blocus. Cet EPIC permet aux utilisateurs de s’envoyer des messages privés, de consulter leurs conversations passées, et de s’inviter mutuellement à des sessions d’étude collectives. Il contribue à renforcer le sentiment de communauté et à sortir de l’isolement.
+
+Epic 07 (pas sûre)
+
 # 3. User Stories : 
 
 ### EPIC 0 – Authentification & Gestion de compte
