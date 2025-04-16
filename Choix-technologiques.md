@@ -6,11 +6,21 @@
 
 # 1. Backend
 
-**[Technologies choisies avec justification]**
+**Technologie choisie : Node.js avec Express.js** 
 
 ## 1.1 Justification du choix 
 
-[Cette justification (et toutes celles qui suivent) doit être argumentée avec indication des sources utilisées (par ex. lien vers la biblio spécifiant le n° de la ressource). Elle doit mentionner les technologies concurrentes et indiquer en quoi celle choisie se démarque des autres.  Le choix effectué ne doit pas être trivial.  
+### Pourquoi ce choix ?
+* Node.js permet de programmer en JavaScript, comme dans le frontend → même langage partout = plus simple pour nous.
+
+* Express est léger et facile à apprendre pour faire des routes (API REST).
+
+* Il y a beaucoup de documentation et d'exemples.
+
+### Comparé à...
+* Django (Python) : très bien aussi, mais plus strict et orienté projets lourds.
+
+* Spring Boot (Java) : très complet, mais trop compliqué et verbeux pour un petit projet étudiant.
 
 Exemples de ce qu'il ne faut pas faire : 
 "Nous avons choisi Django" 
@@ -20,16 +30,46 @@ Exemples de ce qu'il ne faut pas faire :
 
 # 2. Backend : base de données
 
-**[Technologies choisies avec justification]**
+**Technologie choisie : MongoDB**
 
 ## 2.1 Justification du choix 
+MongoDB est une base de données NoSQL, très pratique avec Node.js.
+
+### Pourquoi ce choix ?
+* Les données sont stockées en format JSON, donc très simple à manipuler.
+
+* Il n'y a pas besoin de définir des structures fixes (comme en SQL).
+
+* Facile à connecter avec Node.js grâce à Mongoose.
+
+### Comparé à...
+* PostgreSQL : très bon en SQL, mais demande plus de structure (moins flexible).
+
+* Firebase : très rapide mais dépend de Google, moins de contrôle.
 
 # 3. Frontend
 
-**[Technologies choisies avec justification]**
+**Technologie choisie : React.js**
 
 ## 3.1 Justification du choix 
+### Pourquoi ce choix ?
+* React est modulaire : on peut créer des composants réutilisables.
 
+* Beaucoup de ressources disponibles pour apprendre.
+
+* Compatible avec les appels API, notifications, et plus tard : appels vidéo (via WebRTC).
+
+### Comparé à...
+* Vue.js : très bien aussi, mais moins utilisé autour de nous.
+
+* Angular : plus complet, mais aussi plus complexe pour débuter.
 
 # 4. Autres choix
 
+* Firebase Auth : pour gérer l’inscription / connexion des utilisateurs.
+
+* WebRTC  : pour les appels entre binômes.
+
+* Git + GitHub : pour travailler à plusieurs sur le code (avec des branches).
+
+* GitHub Projects : pour organiser les tâches avec des colonnes.
