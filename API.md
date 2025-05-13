@@ -218,7 +218,6 @@ curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
 
 
 
-
 | Ressource          | Endpoint                       | Description                                          |
 |--------------------|--------------------------------|------------------------------------------------------|
 | Profil utilisateur | `/api/user-profile`           | Création, modification, consultation des profils     |
