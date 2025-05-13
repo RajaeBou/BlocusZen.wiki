@@ -63,15 +63,9 @@
 
 * Paramètres : name, university, field, level, bio, photo
 
-* Exemple CURL :
-```
-curl -X GET http://localhost:5000/api/profile/abc123 \
- -H "Authorization: Bearer <TOKEN>"
-```
-* Eexemple réponse : 
-```
-{ "userId": "abc123", "name": "Sarah", "university": "ULB", ... }
-```
+![get-profile](https://github.com/user-attachments/assets/17fe4688-91d7-4825-8d3a-2979bffcb91e)
+
+![post-profil](https://github.com/user-attachments/assets/f5754b3c-aea9-453d-9745-ccc38c198bc5)
 
 ###  **Sessions d'étude (/api/sessions)**
 
@@ -91,19 +85,11 @@ curl -X GET http://localhost:5000/api/profile/abc123 \
      - DELETE /api/sessions/:id
 
 * Paramètres : subject, date, startTime, endTime, visibility, note
-
-* Exemple cURL :
-```
-curl -X POST http://localhost:5000/api/sessions \
- -H "Authorization: Bearer <TOKEN>" \
- -H "Content-Type: application/json" \
- -d '{"subject":"Math", "date":"2025-05-15", ...}'
-```
-
-* Exemple réponse : 
-```
-{ "_id": "663f...", "subject": "Math", "visibility": "public", ... }
-```
+![post-session](https://github.com/user-attachments/assets/5004a77c-03d8-46d0-8289-33472c9f425d)
+![get-sessionpub](https://github.com/user-attachments/assets/14d2c730-d486-4a7e-93fb-3963931f7547)
+![get-session](https://github.com/user-attachments/assets/6475bed3-855b-4702-afd8-6c48b3542135)
+![put-session](https://github.com/user-attachments/assets/ea390b09-6d1f-4f70-a4a4-e02a929f97cd)
+![delet-session](https://github.com/user-attachments/assets/a4d04882-0cde-4f5b-ba4c-93d61e675821)
 
 ### **Invitations (/api/invitations)**
 
@@ -118,17 +104,12 @@ curl -X POST http://localhost:5000/api/sessions \
      - PATCH /api/invitations/:id/:status ➔ accepter ou refuser
 
 * Paramètres : to, sessionId, status
+![post-inv](https://github.com/user-attachments/assets/ab7ed952-41c2-4e4f-813d-5ab68fba14e7)
+![get-invite](https://github.com/user-attachments/assets/3b958a68-ce59-42bc-9740-0dbfbb3dbce9)
+![patch-invite](https://github.com/user-attachments/assets/739bca56-17bd-4618-a921-637bb0cf908e)
+![get-invite-recu ](https://github.com/user-attachments/assets/ec1fd640-d1a9-4678-9bfb-4a9ddb9ec29d)
 
-* Exemple cURL :
-```
-curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
- -H "Authorization: Bearer <TOKEN>"
-```
 
-* Exemple réponse : 
-```
-"✅ Ton invitation a été acceptée par un participant !"
-```
 ### **Notifications (/api/notifications)**
 * Description : Notifications liées aux messages, rappels, invitations
 
@@ -139,6 +120,10 @@ curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
     - PATCH /api/notifications/:id/read
 
 * Paramètres : type, isRead
+![get-notif](https://github.com/user-attachments/assets/dbe40513-2ae5-40cf-bace-06ec8b9ce456)
+
+![patch-notif isread](https://github.com/user-attachments/assets/22ef6871-f353-424a-bd56-a4c3bf3933da)
+
 
 ### **Messages (/api/messages)**
 
@@ -155,18 +140,11 @@ curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
     - PATCH /api/messages/:id/read
 
 * Paramètres : to, content
-
-### **Synthèses (/api/synthese/upload, /api/syntheses)**
-
-**Description : Partage de synthèses d'études (upload fichier ou texte)**
-
-**Endpoints :**
-
-    - POST /api/synthese/upload
-
-    - GET /api/syntheses
-
-**Paramètres : title, subject, level, tags, university, file**
+![post-message](https://github.com/user-attachments/assets/e703acc6-41f9-4c2f-b33f-4218c0260f92)
+![get-message](https://github.com/user-attachments/assets/5e339283-2b8d-439b-9031-2c686b8da635)
+![get-conversation](https://github.com/user-attachments/assets/1b305daf-5415-49e5-8dbe-89a6b10f3536)
+![get-conversation-read](https://github.com/user-attachments/assets/53239fcb-6437-490b-8420-b47084f394eb)
+![patch-message-isread](https://github.com/user-attachments/assets/4e21d194-745b-4ad7-848a-8147752f3e4c)
 
 
 ### **LiveSession (/api/liveSessions)**
@@ -180,6 +158,10 @@ curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
   - PUT /api/liveSessions/:id/note
 
   - POST /api/liveSessions/:id/finish
+
+![get-livesession](https://github.com/user-attachments/assets/11345861-4d09-41ee-80e8-c1bf1bc35476)
+![POST-SESION-FINISHED](https://github.com/user-attachments/assets/2825251c-9b12-413c-97df-bd00964d0bef)
+![put-note](https://github.com/user-attachments/assets/c3917cd6-fd10-4209-a0f5-2b23b8d7728a)
 
 
 ### **IA Gemini (/api/ai/generate-summary)**
@@ -217,17 +199,6 @@ curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
 
 
 
-
-| Ressource          | Endpoint                       | Description                                          |
-|--------------------|--------------------------------|------------------------------------------------------|
-| Profil utilisateur | `/api/user-profile`           | Création, modification, consultation des profils     |
-| Sessions d'étude   | `/api/sessions`               | Création, consultation des sessions perso/public     |
-| Session en direct  | `/api/liveSessions`           | Timer, prise de notes, IA, appel audio/vidéo         |
-| Synthèses          | `/api/synthese`               | Ajout et lecture de synthèses filtrables             |
-| Partage binôme     | `/api/sessions/public`        | Voir toutes les sessions publiques (trouver un binôme) |
-| Notifications      | `/api/notifications`          | Envoi et réception de notifications                  |
-| Invitations        | `/api/invites`                | Envoi/acceptation/refus d'invitations                |
-| Assistant IA       | `/api/ai/generate-summary`    | Résumé par sujet via IA (OpenAI ou Gemini)           |
 
 ## 2. Documentation de l'API
 
