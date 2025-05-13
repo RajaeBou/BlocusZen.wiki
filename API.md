@@ -23,7 +23,7 @@
 
 * IA : API Gemini (Google) pour la génération de résumés
 
-## 2. Conventions et structuration
+##  Conventions et structuration
 
 * Toutes les routes sont préfixées par /api/ (ex: /api/sessions, /api/messages)
 
@@ -31,7 +31,7 @@
 
 * Chaque ressource REST possède ses propres fichiers : modèle Mongoose + route Express
 
-## 3. Ressources exposées
+##  Ressources exposées
 
 * Profils utilisateur (/api/user-profile)
 
@@ -49,7 +49,7 @@
 
 * Session live (/api/liveSessions)
 
-## 4. Documentation par ressource
+## 2. Documentation de l'API
 
 ###  **Profils utilisateur (/api/user-profile)**
 
@@ -200,7 +200,6 @@
 
 
 
-## 2. Documentation de l'API
 
 [_Lien vers la doc, ou directement la documentation_
 ](https://github.com/RajaeBou/BlocusZen/wiki/Documentation-de-l'API)
@@ -210,13 +209,12 @@
 
 MongoDB Compass :  Visualisation des collections MongoDB
  
-Nodemon       :  Redémarrage automatique du serveur
+Navigateur Web (frontend) : Vérification visuelle des appels API côté client React
 
-
-console.log()   :   Debug simple et rapide 
+console.log() :  Debug simple et rapide ( exemple : recupérer le token ) 
 
  
-curl            :     Requêtes de test manuelles
+Thunder Client  :  Requêtes de test manuelles
 
 
 
