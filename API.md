@@ -15,11 +15,209 @@
 ```
 ## 1. Choix de conception pour l'API
 
-* Technologie backend : Node.js + Express.js + MongoDB (via Mongoose).
+* Backend : Node.js + Express.js
 
-* Authentification : sécurisation des routes via Firebase , avec un middleware verifyToken qui vérifie le Bearer Token dans le header.
+* Base de données : MongoDB avec Mongoose
 
-* Organisation claire des routes :
+* Authentification : Firebase Auth (vérification via token)
+
+* IA : API Gemini (Google) pour la génération de résumés
+
+## 2. Conventions et structuration
+
+* Toutes les routes sont préfixées par /api/ (ex: /api/sessions, /api/messages)
+
+* Les noms de fichiers, de routes et de modèles sont explicites et cohérents
+
+* Chaque ressource REST possède ses propres fichiers : modèle Mongoose + route Express
+
+## 3. Ressources exposées
+
+* Profils utilisateur (/api/user-profile)
+
+* Sessions d'étude (/api/sessions)
+
+* Invitations (/api/invitations)
+
+* Notifications (/api/notifications)
+
+* Messages (/api/messages)
+
+* Synthèses (/api/syntheses)
+
+* IA (génération de résumés) (/api/ai)
+
+* Session live (/api/liveSessions)
+
+## 4. Documentation par ressource
+
+###  **Profils utilisateur (/api/user-profile)**
+
+* Description : Création, consultation et mise à jour de profil (nom, université, filière, niveau, bio...)
+
+* Endpoints :
+
+     - GET /api/profile/:userId ➔ consulter un profil
+     - PUT /api/profile/:userId ➔ créer / modifier
+     - POST /api/profile/:userId/photo ➔ upload de photo
+
+* Paramètres : name, university, field, level, bio, photo
+
+* Exemple CURL :
+```
+curl -X GET http://localhost:5000/api/profile/abc123 \
+ -H "Authorization: Bearer <TOKEN>"
+```
+* Eexemple réponse : 
+```
+{ "userId": "abc123", "name": "Sarah", "university": "ULB", ... }
+```
+
+###  **Sessions d'étude (/api/sessions)**
+
+
+* Description : Création, visualisation et gestion de sessions privées ou publiques
+
+* Endpoints :
+
+     - POST /api/sessions
+
+     - GET /api/sessions/my
+
+     - GET /api/sessions/public
+
+     - PUT /api/sessions/:id
+
+     - DELETE /api/sessions/:id
+
+* Paramètres : subject, date, startTime, endTime, visibility, note
+
+* Exemple cURL :
+```
+curl -X POST http://localhost:5000/api/sessions \
+ -H "Authorization: Bearer <TOKEN>" \
+ -H "Content-Type: application/json" \
+ -d '{"subject":"Math", "date":"2025-05-15", ...}'
+```
+
+* Exemple réponse : 
+```
+{ "_id": "663f...", "subject": "Math", "visibility": "public", ... }
+```
+
+### **Invitations (/api/invitations)**
+
+* Description : Gérer les invitations aux sessions
+
+* Endpoints :
+
+     - POST /api/invitations ➔ envoyer une invitation
+
+     - GET /api/invitations/received/:userId ➔ invitations reçues
+
+     - PATCH /api/invitations/:id/:status ➔ accepter ou refuser
+
+* Paramètres : to, sessionId, status
+
+* Exemple cURL :
+```
+curl -X PATCH http://localhost:5000/api/invitations/xyz123/accepted \
+ -H "Authorization: Bearer <TOKEN>"
+```
+
+* Exemple réponse : 
+```
+"✅ Ton invitation a été acceptée par un participant !"
+```
+### **Notifications (/api/notifications)**
+* Description : Notifications liées aux messages, rappels, invitations
+
+* Endpoints :
+
+    - GET /api/notifications/:userId
+
+    - PATCH /api/notifications/:id/read
+
+* Paramètres : type, isRead
+
+### **Messages (/api/messages)**
+
+* Description : Messagerie entre utilisateurs
+
+* Endpoints :
+
+    - POST /api/messages
+
+    - GET /api/messages/conversations
+
+    - GET /api/messages/conversation/:id
+
+    - PATCH /api/messages/:id/read
+
+* Paramètres : to, content
+
+### **Synthèses (/api/synthese/upload, /api/syntheses)**
+
+**Description : Partage de synthèses d'études (upload fichier ou texte)**
+
+**Endpoints :**
+
+    - POST /api/synthese/upload
+
+    - GET /api/syntheses
+
+**Paramètres : title, subject, level, tags, university, file**
+
+
+### **LiveSession (/api/liveSessions)**
+
+* Description : Interagir avec une session en direct (note, fin)
+
+* Endpoints :
+
+  - GET /api/liveSessions/:id
+
+  - PUT /api/liveSessions/:id/note
+
+  - POST /api/liveSessions/:id/finish
+
+
+### **IA Gemini (/api/ai/generate-summary)**
+
+**Description : Génération automatique de résumés simples à partir d’un sujet**
+
+**Endpoint : POST /api/ai/generate-summary**
+
+**Body : { "subject": "La photosynthèse" }**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 | Ressource          | Endpoint                       | Description                                          |
 |--------------------|--------------------------------|------------------------------------------------------|
