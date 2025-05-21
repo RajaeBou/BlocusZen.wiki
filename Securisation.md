@@ -28,6 +28,23 @@ ASPECTS LEGAUX
 - la DB
 - et le serveur. ]
 
+ **Le code source** (frontend React, backend Node/Express) :
+  - Il est versionné sur GitHub et déployé via Docker. Seuls les développeurs du groupe y ont accès pour éviter les modifications non autorisées ou la divulgation.
+
+ **La base de données (MongoDB)** :
+  - Contient les données personnelles des utilisateurs (nom, université, sessions d’étude, messages...). Ces données doivent rester privées (confidentialité), exactes (intégrité) et toujours disponibles pour l’usage prévu.
+  - L'accès aux routes API est protégé par l’authentification Firebase.
+  - Seules les données utiles sont retournées dans les réponses (pas d’excès de données sensibles).
+
+ **Serveur**:
+  - Mise en place d’un pare-feu (UFW) et **Fail2Ban** pour bloquer les tentatives d'intrusion.(pas encore)
+  - Seuls les ports **80 et 443** sont ouverts via NGINX, le reste est fermé.
+  - Utilisation de **certificats HTTPS Let’s Encrypt** pour chiffrer les échanges.
+  - Accès SSH protégé par une clé privée .
+
+
+
+
 ## 1.2 Risques
 
 [Pour chaque élément, indiquez : 
@@ -37,20 +54,57 @@ ASPECTS LEGAUX
 
 Classez ces menaces en fonction du risque.]
 
+| Élément        | Menace                          | Probabilité | Impact | Risque |
+|----------------|----------------------------------|-------------|--------|--------|
+| Code source    | Accès non autorisé (vol ou altération) | Moyenne     | Élevé  | Élevé  |
+| Base de données| Fuite de données (injection, accès direct) | Moyenne | Élevé  | Élevé  |
+| Base de données| Perte de données                | Moyenne     | Élevé  | Élevé  |
+| Serveur VPS    | Intrusion ou contrôle total     | Faible      | Très élevé | Élevé  |
+| Serveur VPS    | Déni de service (DDoS)          | Faible      | Moyen  | Moyen  |
+| Utilisateur    | Usurpation d'identité (token falsifié) | Faible | Élevé  | Moyen  |
+| Application Web| XSS ou injection de données     | Moyenne     | Moyen  | Moyen  |
+
 ## 1.3 Contre-mesures
 
 [Pour chaque menace identifiée plus haut, quelle(s) contre-mesure(s) pourrait-on mettre en place?  Indiquez si vous l'avez implémentée ou non, et si oui : comment?  Décrivez brièvement les configurations mises en place.]
+
+| Menace identifiée               | Contre-mesure(s) mise(s) en place                                  | Implémentée ? | Détails de configuration |
+|--------------------------------|--------------------------------------------------------------------|----------------|---------------------------|
+| Accès non autorisé au code     | Repo GitHub privé ou contrôlé                                     | ✅              | Accès restreint au groupe |
+| Fuite de données MongoDB       | Auth via Firebase + Mongo non exposée en public                   | ✅              | verifyToken.js + réseau Docker(crush pour le moment) |
+| Perte de données               | Possibilité de script de backup                                   | ⚠️ Partiel     | Sauvegarde manuelle via Mongo |
+| Intrusion sur le VPS           | Fail2Ban + ports limités + firewall actif                         | ✅              | Ports 80/443, clé SSH     |
+| DDoS                           | Protection passive (fail2ban + pare-feu)                          | ✅              | Limite de connexions      |
+| Accès non autorisé avec un faux jeton            | Firebase Auth avec vérification serveur                           | ✅              | Middleware `verifyToken.js` |
 
 ## 1.4 Suivi de la sécurisation
 
 [Au quotidien, comment s'assurer que l'application n'est pas compromise?  Où trouver des informations (logs, monitoring, ...) Qui s'occuperait potentiellement de la surveillance et de la maintenance? Quel est votre interprétation des résultats et quelles mesures ont alors été mises en place ?]
 
+La surveillance de l’application repose sur plusieurs éléments :
+
+-  **Logs serveur** : journalisation des erreurs backend dans les conteneurs Docker (access logs, errors).
+-  **Firebase console** : détection de connexions suspectes, ou connexions multiples.
+-  **Docker logs** : surveillance via `docker logs` pour le service NGINX.
+-  **Fail2Ban** : journalise les tentatives de connexion bloquées sur le serveur VPS.
+
 ## 1.5 Diagramme de flux de données
 
+Utilisateur (navigateur) → NGINX (HTTPS) → backend Express (via JWT vérifié) → MongoDB (réseau interne Docker)
 
 # 2. Sécurisation
 
 [Tout ce qui a été mis en place pour sécuriser l'application, le serveur, la DB, ... ]
+- Authentification via Firebase : sécurisation des comptes utilisateurs avec email + mot de passe, gestion centralisée des tokens JWT.
+- Middleware `verifyToken.js` dans Express : vérifie chaque requête API en validant le token Firebase, empêchant tout accès non autorisé.
+-  Gestion des rôles : seules les personnes connectées peuvent créer/supprimer des sessions, envoyer des messages, consulter les profils, etc.
+-  Restrictions d'accès selon les droits (ex: seul l'organisateur peut supprimer une session).
+
+**Serveur (VPS)**
+-  Accès SSH uniquement via clé privée ).
+-  Pare-feu UFW activé : seuls les ports 22 (SSH), 80 (HTTP) et 443 (HTTPS) sont ouverts.
+-  Déploiement via Docker pour isoler les services (frontend, backend, MongoDB, NGINX) dans des conteneurs séparés.
+-  Pas d’accès direct au backend ou à la DB depuis Internet (seul NGINX est exposé).
 
 # 3. Validation de la sécurité
 
