@@ -21,13 +21,56 @@ INDIVIDUEL
 
 # 1. Présentation globale des tests
 
-[Méthodologie globale, liste des types de test (unitaire, intégration, ...), et pour chacun, quelle technologie de test a été utilisée + justification]
+* Tests unitaires : pour tester les fonctions isolées et la logique métier.
+
+* Tests d'intégration et d'API : pour vérifier le bon fonctionnement des routes Express et leur interaction avec la base de données MongoDB.
+
+* Tests end-to-end (E2E) : prévus pour tester l'application dans son ensemble via une interface utilisateur (non implémentés à ce jour).
+
+* Les technologies utilisées sont :
+
+* Vitest pour les tests unitaires et d'intégration
+
+* @testing-library/react pour les tests de composants React
+
+* Supertest pour tester les routes API
+
+* mongodb-memory-server pour isoler la base de test
 
 # 2. Tests effectués
 
 ## 2.1 Tests unitaires : Outils et Bilan
 
-[A indiquer : 
+### Outils :
+
+* Vitest
+
+* @testing-library/react
+
+### Objectifs :
+
+* Vérifier la logique du formulaire d'ajout de session : validation de dates, heures, champs requis.
+
+* S'assurer que les messages d'erreur apparaissent correctement.
+
+### Exemples testés :
+
+* Alerte si la date est dans le passé
+
+* Alerte si l'heure de début est supérieure à l'heure de fin
+
+* Alerte si la durée est de 0 minute
+
+* Alerte si la matière est vide ou mal formatée
+
+### Bilan :
+
+* Plus de 6 tests unitaires passés
+
+* Couverture des cas principaux de saisie utilisateur
+
+* Aucune régression constatée durant les tests
+
 - l'outil de test : Jest pour écrire et exécuter les tests unitaires sur le modèle StudySession.
 - le nombre de test: Un total de 5 tests unitaires ont été mis en place pour couvrir les cas les plus critiques liés à la création de sessions d’étude
 - le code coverage : 
@@ -36,23 +79,8 @@ INDIVIDUEL
    + Conflits de planning.
    + Sessions nulles (0 minutes).
 
-Cas valide de création
-- la méthodologie pour le choix des valeurs d'input, 
 
-Les valeurs de test ont été choisies de manière à couvrir les cas limites et les erreurs fréquentes (ex. : horaire inversé, session en conflit, date passée) ainsi que le cas normal (session valide avec créneau libre).
-Cela garantit que les règles de validation du modèle fonctionnent correctement dans toutes les situations critiques.
-
-- les tableaux input/output utilisés pour construire les tests 
-
-| Cas de test                          | Inputs (extraits)                                      | Comportement attendu |
-|--------------------------------------|---------------------------------------------------------|------------------------|
-| Session dans le passé                | `date: hier`, `startTime: "10:00"`                     | ❌ Rejetée             |
-| startTime > endTime                  | `startTime: "15:00"`, `endTime: "10:00"`               | ❌ Rejetée             |
-| Conflit horaire                      | Session existante `10:00-11:00`, nouvelle `10:30-11:30`| ❌ Rejetée             |
-| Durée nulle                          | `startTime: "10:00"`, `endTime: "10:00"`               | ❌ Rejetée             |
-| Session correcte avec créneau libre | `date: demain`, `startTime: "14:00"`, `endTime: "15:30"`, `userId: "user1"` | ✅ Acceptée   |
-
-- si possible la couverture des tests concernés.  
+- la couverture des tests concernés.  
    + Validation des dates (pas dans le passé)
    + Validation horaire (start < end)
    + Absence de conflits horaires avec les sessions existantes
@@ -62,7 +90,26 @@ Cela garantit que les règles de validation du modèle fonctionnent correctement
 
 ## 2.2 Tests d'intégration et Tests d'API : Outils et Bilan 
 
-[Idem]
+### Bilan :
+
+* Outils : Vitest, Supertest, mongodb-memory-server
+* Base utilisée : base MongoDB de test isolée (blocuszen-test)
+
+Exemples de routes testées : 
+
+* POST /api/sessions → Création d'une session
+
+* GET /api/sessions/my → Récupération des sessions personnelles
+
+* GET /api/sessions/public → Récupération des sessions publiques
+
+* DELETE /api/sessions/:id → Suppression d'une session
+
+### Bilan :
+
+Authentification Firebase mockée avec succès
+
+Comportement étudié dans le cas de création, récupération, suppression
 
 
 ## 2.3 Tests end-to-end : Bilan 
@@ -73,7 +120,23 @@ Cela garantit que les règles de validation du modèle fonctionnent correctement
 
 
 
-# 4. Tests individuels (a priori pour US personnelles)
+# 4. Tests individuels : 
+
+**US testée** : Ajout de session (formulaire `MesSessions.js`)  
+**Fichier de test** : `src/components/__tests__/MesSessions.test.jsx`  
+**Nombre de tests** : 6 tests unitaires sur le formulaire de création
+
+##  Tableau des valeurs input / output
+
+| Date         | Heure début | Heure fin | Matière   | Comportement attendu               |
+|--------------|-------------|-----------|-----------|------------------------------------|
+| 2022-01-01   | 10:00       | 11:00     | Math      | ❌ Erreur "passé"                  |
+| 2099-01-01   | 14:00       | 13:00     | Physique  | ❌ Erreur "début > fin"            |
+| 2099-01-01   | 10:00       | 10:00     | Histoire  | ❌ Erreur "durée nulle"            |
+| 2099-01-01   | 10:00       | 11:00     | *(vide)*  | ❌ Erreur "matière vide"           |
+| 2099-01-01   | 99:99       | 11:00     | Anglais   | ❌ Erreur "heure invalide"         |
+| 2099-01-01   | 10:00       | 11:00     | Géo       | ✅ Session créée avec succès       |
+
 
 _[Bilan personnel de la réalisation des tests, ce que l'étudiant a testé.]_
 
