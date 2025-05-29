@@ -75,7 +75,15 @@ Classez ces menaces en fonction du risque.]
 | Perte de données               | Possibilité de script de backup                                   | ⚠️ Partiel     | Sauvegarde manuelle via Mongo |
 | Intrusion sur le VPS           | Fail2Ban + ports limités + firewall actif                         | ✅              | Ports 80/443, clé SSH     |
 | DDoS                           | Protection passive (fail2ban + pare-feu)                          | ✅              | Limite de connexions      |
-| Accès non autorisé avec un faux jeton            | Firebase Auth avec vérification serveur                           | ✅              | Middleware `verifyToken.js` |
+| Accès non autorisé avec un faux jeton            | Firebase Auth avec vérification serveur                           | ✅              | Middleware 
+Déni de service | express-rate-limit + pare-feu | Oui | Max 100 req / 15min
+XSS / Headers | Helmet | Oui | Headers de protection
+CORS / intégrité des requêtes | Middleware CORS | Oui | Origine front autorisée uniquement
+
+
+
+
+
 
 ## 1.4 Suivi de la sécurisation
 
@@ -94,31 +102,30 @@ Utilisateur (navigateur) → NGINX (HTTPS) → backend Express (via JWT vérifi�
 
 # 2. Sécurisation
 
-[Tout ce qui a été mis en place pour sécuriser l'application, le serveur, la DB, ... ]
-- Authentification via Firebase : sécurisation des comptes utilisateurs avec email + mot de passe, gestion centralisée des tokens JWT.
-- Middleware `verifyToken.js` dans Express : vérifie chaque requête API en validant le token Firebase, empêchant tout accès non autorisé.
--  Gestion des rôles : seules les personnes connectées peuvent créer/supprimer des sessions, envoyer des messages, consulter les profils, etc.
--  Restrictions d'accès selon les droits (ex: seul l'organisateur peut supprimer une session).
+* Auth Firebase + verifyToken.js obligatoire
+* Helmet + CORS + express-rate-limit appliqués globalement
+* Limitation des données retournées via API
+* Middleware pour contrôler les droits (seul propriétaire peut supprimer une session)
 
-**Serveur (VPS)**
--  Accès SSH uniquement via clé privée ).
--  Pare-feu UFW activé : seuls les ports 22 (SSH), 80 (HTTP) et 443 (HTTPS) sont ouverts.
--  Déploiement via Docker pour isoler les services (frontend, backend, MongoDB, NGINX) dans des conteneurs séparés.
--  Pas d’accès direct au backend ou à la DB depuis Internet (seul NGINX est exposé).
+**Serveur (VPS)**Accès SSH par clé privée uniquement
+* Ports 22, 80 et 443 (UFW)
+* HTTPS par Let’s Encrypt
+* Services MongoDB, Express et React isolés en containers Docker
 
 # 3. Validation de la sécurité
-
-[Avez-vous utilisé des outils de vérification de la sécurité de votre application?  Ou avez-vous demandé ou effectué un "pentest" de votre application, par ex. avec un autre groupe? ] 
+* Tests unitaires automatisés (Vitest)
+* Séparation backend/frontend (CORS)
+* Analyse OWASP : helmet, rate-limit, authentification JWT, etc.
 
 # 4. Cadre légal
 
 ## 4.1 Contraintes légales
 
-[Présentation des contraintes légales s'appliquant à votre application]
-
+* RGPD : données personnelles utilisateurs
 ## 4.2 Mise en oeuvre de ces contraintes
 
-[Explication de ce qui a été mis en place pour respecter le cadre légal dans le cadre de ce projet]
+* Auth Firebase = identifiants tiers, pas de mot de passe local
+* Pas de stockage superflu
 
 # 5. Bilan et Limites
 
